@@ -147,3 +147,14 @@ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSyst
 @media (max-width: 700px) {
   #panel-overview .overview-intro-grid > .card { padding: 16px; }
 }
+
+/* Hub tactile feedback: native, delegated and legacy custom activation targets. No layout shift. */
+:is(button,input[type="button"],input[type="submit"],input[type="reset"],a[href],summary,[role="button"],[role="option"],[role="tab"],[onclick],[data-action],label:has(input:is([type="radio"],[type="checkbox"]))):not(:disabled):not([aria-disabled="true"]):active {
+  filter: brightness(.93) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button,input[type="button"],input[type="submit"],input[type="reset"],a[href],summary,[role="button"],[role="option"],[role="tab"],[onclick],[data-action],label:has(input:is([type="radio"],[type="checkbox"]))):active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
